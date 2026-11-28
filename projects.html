@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try Byte Bistro, Professor Shaw's accessible restaurant menu demo, and explore its JavaScript filter and responsive CSS layout.">
+  <title>Projects &amp; Byte Bistro Demo | Professor Shaw</title>
+  <link rel="stylesheet" href="css/portfolio.css">
+  <script src="js/menu-filter.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">PS.</span> Professor Shaw</a>
+    <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About &amp; Contact</a></nav>
+  </div></header>
+  <main id="main" class="container" tabindex="-1">
+    <section class="page-intro"><p class="eyebrow">Selected work / 01</p><h1>A menu made to <span class="accent">explore.</span></h1><p class="lead">A small, working project with a real purpose: help diners find something they’ll enjoy. Try it, then take a look at the decisions behind it.</p><div class="tags"><span>Semantic HTML</span><span>Responsive CSS</span><span>Vanilla JavaScript</span></div></section>
+    <section id="byte-bistro" class="bistro" aria-labelledby="bistro-heading">
+      <div class="bistro-heading"><div><p class="eyebrow">Working demo · No ordering or payment</p><h2 id="bistro-heading">Byte Bistro<span class="accent" aria-hidden="true">.</span></h2><p>Fresh ideas. Comforting food. A seat for everyone.</p></div><span class="bistro-stamp" aria-hidden="true">BB /<br>Seasonal kitchen</span></div>
+      <div class="filter-row"><div><h3>Our menu</h3><p id="menu-count" role="status" aria-live="polite" aria-atomic="true">Showing 4 dishes.</p></div><button id="vegetarian-toggle" type="button" aria-pressed="false" aria-controls="dish-list" hidden>Vegetarian only</button></div>
+      <noscript><p>The full menu is available below. Enable JavaScript to use the vegetarian filter.</p></noscript>
+      <ul id="dish-list" class="menu-grid">
+        <li class="menu-card" data-vegetarian="true"><div class="dish-art art-pasta" aria-hidden="true"><span>✳</span><span class="art-label">FROM THE GARDEN</span></div><div class="dish-content"><span class="diet-label">Vegetarian</span><div class="dish-title"><h4>Garden Pesto Pasta</h4><strong>$16</strong></div><p>Pasta tossed with basil pesto, cherry tomatoes, and shaved Parmesan made with vegetarian rennet.</p></div></li>
+        <li class="menu-card" data-vegetarian="true"><div class="dish-art art-bowl" aria-hidden="true"><span>◉</span><span class="art-label">SEASONAL &amp; SATISFYING</span></div><div class="dish-content"><span class="diet-label">Vegetarian</span><div class="dish-title"><h4>Roasted Squash Bowl</h4><strong>$14</strong></div><p>Roasted squash, warm quinoa, chickpeas, and crisp greens with a lemon-tahini dressing.</p></div></li>
+        <li class="menu-card" data-vegetarian="false"><div class="dish-art art-chicken" aria-hidden="true"><span>≋</span><span class="art-label">A COMFORT CLASSIC</span></div><div class="dish-content"><span class="diet-label neutral">Contains chicken</span><div class="dish-title"><h4>Lemon Herb Chicken</h4><strong>$19</strong></div><p>Grilled chicken with rosemary potatoes, green beans, and a bright lemon-herb sauce.</p></div></li>
+        <li class="menu-card" data-vegetarian="false"><div class="dish-art art-salmon" aria-hidden="true"><span>≈</span><span class="art-label">FRESH FROM THE COAST</span></div><div class="dish-content"><span class="diet-label neutral">Contains fish</span><div class="dish-title"><h4>Seared Salmon Plate</h4><strong>$22</strong></div><p>Seared salmon served with brown rice, roasted broccoli, and a dill-yogurt dressing.</p></div></li>
+      </ul>
+      <p class="demo-note">Illustrative menu and prices in USD. Dietary labels describe this demo, not an allergen guarantee.</p>
+    </section>
+    <section class="section-block" aria-labelledby="decisions-heading"><div class="section-heading"><p class="eyebrow">Behind the interface</p><h2 id="decisions-heading">Simple code. Deliberate decisions.</h2></div><div class="two-grid">
+      <article class="principle"><span class="number" aria-hidden="true">01 / Interaction</span><h3>Filter without losing your place</h3><p>Each dish has a <code>data-vegetarian</code> value. Clicking the native button switches <code>aria-pressed</code> between true and false. The script sets <code>hidden</code> on non-vegetarian dishes when the filter is on and removes it when the filter is off.</p><p>It counts the remaining dishes and updates a polite live status. Focus stays on the button, so Enter or Space can restore the full menu without extra navigation. The dishes aren’t deleted or rebuilt.</p></article>
+      <article class="principle"><span class="number" aria-hidden="true">02 / Layout</span><h3>Give every dish room to breathe</h3><p>The menu uses CSS Grid: two equal columns on wider screens and one column at 640 pixels and below. On a narrow phone, a single column gives dish names, descriptions, and prices more room instead of squeezing them side by side.</p><p>The filter row and navigation can wrap, and the page uses flexible widths. All four dishes remain readable without JavaScript; the filter button appears only when the script is ready.</p></article>
+    </div></section>
+    <section class="callout"><div><p class="eyebrow">Keep the conversation going</p><h2>What would you build next?</h2><p>Prepare a question about this project or share a website idea.</p></div><a class="button secondary" href="about.html#contact">Prepare a message <span aria-hidden="true">→</span></a></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p>Professor Shaw · Web development, with purpose.</p><a href="about.html">About &amp; Contact <span aria-hidden="true">→</span></a></div></footer>
+</body>
+</html>
